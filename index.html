@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <title>Obstacle Dodging Game</title>
+    <style>
+        #player {
+        width: 120px;
+        height: 160px;
+        position: absolute;
+        bottom: 5px;
+        left: 0;    
+        background-image: url("Stickman_asset.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+}
+    </style>
+</head>
+<body>
+<div class="container-fluid min-vh-100 py-4 bg-secondary d-flex justify-content-center align-items-center">
+
+    <div class="p-4 border shadow rounded bg-light w-100" style="max-width: 1200px;">
+
+        <!-- HEADER -->
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <h3>Obstacle Dodging Game</h3>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-2">
+                    <p>Score: <span id="score">0</span></p>
+                    <p>Lives: <span id="lives">3</span></p>
+                </div>
+            </div>
+        </div>
+        <!-- GAME AREA -->
+        <div class="game-area bg-dark position-relative mb-3"
+             style="height: 60vh; min-height: 350px; overflow: hidden;">
+            <div id="player"></div>
+            <!-- GAME OVER CARD -->
+            <div id="gameOverCard" style="
+                position:absolute;
+                top:50%;
+                left:50%;
+                transform:translate(-50%,-50%);
+                background:white;
+                padding:20px;
+                border-radius:10px;
+                text-align:center;
+                display:none;
+                z-index:1000;">
+                <h3>Game Over</h3>
+                <p id="finalScore"></p>
+                <p id="highScoreText"></p>
+                <button id="restartGame" class="btn btn-primary">Play Again</button>
+            </div>
+        </div>
+        <!-- BUTTONS -->
+        <button id="startBtn" class="btn btn-primary">Start Game</button>
+        <button id="resetBtn" class="btn btn-danger">Reset</button>
+    </div>
+</div>
+
+<script src="logic.js"></script>
+</body>
+</html>
